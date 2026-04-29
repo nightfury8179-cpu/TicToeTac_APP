@@ -1,17 +1,27 @@
-package org.example;
+import java.util.Random;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+public boolean computerMove(char[][] board, char symbol) {
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+    Random rand = new Random();
+    int row, col;
+
+    // Loop until a valid move is found
+    while (true) {
+
+        // Generate random slot 1–9
+        int slot = rand.nextInt(9) + 1;
+
+        // Convert 1–9 into 2D indices
+        row = (slot - 1) / 3;
+        col = (slot - 1) % 3;
+
+        // Check if the cell is empty
+        if (board[row][col] == '-') {
+            board[row][col] = symbol; // STATE UPDATE
+            System.out.println("Computer placed at: " + slot);
+            return true;
         }
+
+        // If not valid, loop continues (Loop Until Valid)
     }
 }
